@@ -14,6 +14,8 @@ website:
         text: Hypothesis Testing Arsenal 
       - href: ethics.qmd
         text: Cambridge-Analytica Ethics 
+      - href: sql.qmd
+        text: North Carolina Drivers
       - text: Data Viz
         menu: 
         - href: tt1.qmd

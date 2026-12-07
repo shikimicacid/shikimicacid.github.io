@@ -1,0 +1,124 @@
+```{r}
+
+con_traffic <- DBI::dbConnect(
+
+  RMariaDB::MariaDB(),
+
+  dbname = "traffic",
+
+  host = Sys.getenv("TRAFFIC_HOST"),
+
+  user = Sys.getenv("TRAFFIC_USER"),
+
+  password = Sys.getenv("TRAFFIC_PWD")
+
+)
+
+```
+
+
+
+Today, we will be going home. I'll be comparing traffic stops in NC's three biggest cities, Charlotte, Raleigh, and Greensboro.  
+
+First, I'm interested in the percentage of stops that involved Asian- & Pacific-Americans. Specifically, I want to see what proportionof stops are on Asian- & Pacific-Americans in these 3 cities, and then graph them to compare. 
+
+```{r}
+new_table <- DBI::dbGetQuery(con_traffic, "
+SELECT 'Charlotte' AS city,
+       SUM(subject_race = 'asian/pacific islander') AS asian_stops,
+       COUNT(*) AS total_stops,
+       SUM(subject_race = 'asian/pacific islander') / COUNT(*) AS prop_asian
+FROM nc_charlotte_2020_04_01
+
+UNION ALL
+
+SELECT 'Raleigh',
+       SUM(subject_race = 'asian/pacific islander'),
+       COUNT(*),
+       SUM(subject_race = 'asian/pacific islander') / COUNT(*)
+FROM nc_raleigh_2020_04_01
+
+UNION ALL
+
+SELECT 'Greensboro',
+       SUM(subject_race = 'asian/pacific islander'),
+       COUNT(*),
+       SUM(subject_race = 'asian/pacific islander') / COUNT(*)
+FROM nc_greensboro_2020_04_01
+
+ORDER BY prop_asian DESC
+")
+
+
+```
+
+Great! Let's graph our results as a histogram.
+
+```{r}
+library(tidyverse)
+ggplot(new_table, aes(x = city, y = prop_asian)) +
+  geom_col() +
+  labs(
+    title = "Proportion of stops involving Asian or Pacific Islander drivers",
+    x = NULL,
+    y = "Proportion of stops"
+  ) 
+```
+
+Although all 3 cities have pretty low proportions of stops being Asian or Pacific Islander, Raleigh has slightly more. This is representative of broader demographics, as Wake County, NC (where Raleigh is) is the most Asian county in NC (source: https://www.neilsberg.com/insights/lists/counties-in-north-carolina-by-asian-population/)
+
+Awesome! Let's build on those findings a little bit. 
+
+I'm curious to see the various breakdowns of the types of contraband in the cars of Asian-American drivers in Charlotte. The table details 2 types: drugs and weapons. I am going to graph a histogram with 3 segments: drugs, weapons, and both. 
+
+```{r}
+new_table_2 <- DBI::dbGetQuery(con_traffic, "
+SELECT 'Drugs Only' AS contraband,
+       SUM(contraband_drugs = 1 AND contraband_weapons = 0) / COUNT(*) AS prop
+FROM nc_charlotte_2020_04_01
+WHERE subject_race = 'asian/pacific islander' AND frisk_performed = 1
+
+UNION ALL
+
+SELECT 'Weapons Only',
+       SUM(contraband_drugs = 0 AND contraband_weapons = 1) / COUNT(*)
+FROM nc_charlotte_2020_04_01
+WHERE subject_race = 'asian/pacific islander' AND frisk_performed = 1
+
+UNION ALL
+
+SELECT 'Drugs and Weapons',
+       SUM(contraband_drugs = 1 AND contraband_weapons = 1) / COUNT(*)
+FROM nc_charlotte_2020_04_01
+WHERE subject_race = 'asian/pacific islander' AND frisk_performed = 1
+
+
+UNION ALL
+
+SELECT 'Nothing Found',
+       SUM(contraband_drugs = 0 AND contraband_weapons = 0) / COUNT(*)
+FROM nc_charlotte_2020_04_01
+WHERE subject_race = 'asian/pacific islander' AND frisk_performed = 1
+")
+
+new_table_2
+```
+
+Interesting. It appears that of the Asian drivers frisked, there was an equal proportion of drivers with just weapons and drivers with weapons and drugs. My guess is that so little Asian drivers were frisked (because only about 1% were stopped in the first place), that they only found one person who happened to have just a weapon, and one person with both a weapon and some drugs. 
+ 
+Let's plot these results. 
+
+```{r}
+ggplot(new_table_2, aes(x = contraband, y = prop, fill = contraband)) +
+  geom_col() +
+  labs(
+    title = "Proportion of Types of Contraband found in Frisked Asian & Pacific Drivers' Cars in Charlotte",
+    x = NULL,
+    y = "Contraband Proportion"
+  ) 
+```
+
+In conclusion, Asian & Pacific-American drivers are not likely to get stopped. In each city, Asians & Pacific Islanders make up more than 5% of the population, but only around 1% get stopped. Even less get frisked and found for contraband. However, 15% of Asians & Pacific Islanders getting frisked have drugs in their car, which I think is intexresting. I'd think that more would have weapons given how taboo drugs are in many Asian households (I can't speak for Pacific Islanders). 
+
+Reference:
+Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.
