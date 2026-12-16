@@ -1,13 +1,11 @@
 ---
-title: "your title goes here"
-author: "your name"
+title: "xkcd Color Survey"
+author: "Daniel Wei"
 execute:
   warning: false
   message: false
 ---
 For this analysis, I chose to use the xkcd color survey data. I am a fan of xkcd. 
-
-TidyTuesday source: https://hardin47.github.io/TidyTuesday/2025-07-08/xkcd_color.html 
 
 Data source: https://blog.xkcd.com/2010/05/03/color-survey-results/
 
@@ -20,9 +18,7 @@ The question I'm asking: Were more spam responses men or women? I'll be creating
 answers <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-07-08/answers.csv')
 color_ranks <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-07-08/color_ranks.csv')
 users <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-07-08/users.csv')
-#View(answers)
-#View(color_ranks)
-#View(users)
+
 
 users |> arrange(y_chromosome) |> filter(y_chromosome >= 0) |> filter(spam_prob > 1) |> ggplot(
      aes(x = "", y = "", color = y_chromosome)) + 
@@ -30,4 +26,4 @@ users |> arrange(y_chromosome) |> filter(y_chromosome >= 0) |> filter(spam_prob 
     labs (x = "spammer", y = "gender")
 
 ```    
-As is expected, men are more likely to spam. 
+Men are more likely to spam, or input nonsensical or repeating color responses. The graph indicates that almost 80% of the spam responses were submitted by men.   

@@ -1,10 +1,16 @@
-I chose the Edible Plants data. One of my hobbies is trying exotic fruits. This week, I tried carob, and I am waiting to try dried mulberry. I also ordered some dried waxapple from Taiwan. If you want some, I can bring the dried fruit to office hours next week!!
+---
+title: "Edible Plants"
+author: "Daniel Wei"
+execute:
+  warning: false
+  message: false
+---
+I chose the Edible Plants data. One of my hobbies is trying exotic fruits. 
 
 Data: https://github.com/nrennie
 
-TidyTuesday Link: https://hardin47.github.io/TidyTuesday/2026-02-03/edibleplants.html 
+My question is, do more Alliums need a low nutrient level to survive? I answered this by creating a bar chart shaded by the amount of nutrients each Allium species needs, low, medium, and high.  
 
-My question is, what nutrient levels do Alliums need to thrive? 
 ```{r}
 library(tidyverse)
 library(tidytuesdayR)
@@ -12,3 +18,5 @@ edible_plants <- readr::read_csv('https://raw.githubusercontent.com/rfordatascie
 edible_plants |> filter(cultivation == "Allium") |> ggplot(aes(x = "", fill = nutrients)) + geom_bar() + labs(x = "alliums")
 
 ```
+
+It appears that slightly more Alliums need a low nutrient level to survive, indicating that this genus of plants is hardier. None need a high nutrient level, which is an interesting finding- I didn't know garlic and onion and friends were so low maintenance! 
