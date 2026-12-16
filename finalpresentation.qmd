@@ -1,0 +1,83 @@
+---
+title: "The Ethics of Donald Trump"
+author: "Daniel Wei"
+subtitle: "12/18/26"
+format:
+  revealjs:
+    scrollable: true
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+The first major data ethics quandary I remember was the Cambridge Analytica scandal. I was just conscious enough to remember the craziness of the 2016 election, and this scandal emerged from that era. #whoremembers 
+
+Trump likes to violate boundaries. And he loves recruiting others to violate those boundaries, too. This case is a perfect example of that. In 2014, Cambridge Analytica's founder Christopher Wylie said, "“Cambridge Analytica was supposed to be the arsenal of weapons to fight that [American] culture war.”" 
+
+The data science component involved Facebook, who worked in conjunction with an outside researcher, to provide millions of private profiles to the company. The company then received funding from MAGA elites to target these profiles with "psychographic" messaging before elections (New York Times). Essentially, what this means is that the messages appealed significantly to voters' values (Adobe) regarding politicized issues such as immigration and the economy. While psychographic messaging itself isn't illegal, it is indeed illegal to harvest profiles and disseminate these messages without explicit consent. 
+
+##
+
+As a refresher, here are the 12 principles that we talked about in class:
+
+1. Use data to improve life for our users, customers, organizations, and communities.
+
+2. Create reproducible and extensible work.
+
+3. Build teams with diverse ideas, backgrounds, and strengths.
+
+4. Prioritize the continuous collection and availability of discussions and metadata.
+
+5. Clearly identify the questions and objectives that drive each project and use to guide both planning and refinement.
+
+6. Be open to changing our methods and conclusions in response to new knowledge.
+
+7. Recognize and mitigate bias in ourselves and in the data we use.
+
+8. Present our work in ways that empower others to make better-informed decisions.
+
+9. Consider carefully the ethical implications of choices we make when using data, and the impacts of our work on individuals and society.
+
+10. Respect and invite fair criticism while promoting the identification and open discussion of errors, risks, and unintended consequences of our work.
+
+11. Protect the privacy and security of individuals represented in our data.
+
+12. Help others to understand the most useful and appropriate applications of data to solve real-world problems.
+
+##
+
+30 million profiles were harvested and manipulated in the years leading up to Trump's election (New York Times). The ethical dilemma is the use of sensitive data to produce targeted messaging. On one hand, this is a massive violation of privacy, especially because only 270,000 people even consented to have their data used (New York Times). On the other hand, this is "standard practice" for Big Tech- targeted advertisements are as old as the Internet, and thus some of the burden falls on the users to remain vigilant. 
+
+Which party do you guys think is more to blame? 
+
+##
+
+Principle 1: "Use data to improve life for our users, customers, organizations, and communities." 
+
+Using the Cambridge Analytica data for political messaging purposes is, to me, a violation of Principle 1. Donald Trump has objectively used his election to consolidate power for himself, not for the people. While his rule has incidentally benefitted society in some ways (mostly large corporations), from a utilitarian perspective, Principle 1 has been violated by the Cambridge data for the vast majority of Americans.
+
+##
+
+Principle 5: "Clearly identify the questions and objectives that drive each project and use to guide both planning and refinement."
+
+The MAGA movement made work of their harvested data, satisfying their research goal of targeting and propagandizing as many voters as possible. The psychographic messaging was used to help Trump get elected, and Cambridge Analytica pitched their services to help MAGA from the start. Even though this is a violation of some other principles, it satisfies the premise of Principle 5.
+
+##
+
+Principle 9 was violated: "Consider carefully the ethical implications of choices we make when using data, and the impacts of our work on individuals and society."
+
+Cambridge Analytica violated this principle because it carelessly manipulated voters with psychographic messaging. It didn't really bother to think about the potential consequences of essentially soft-brainwashing millions of people. Though it would be hard to predict the consequences, it is still better to take caution and acquire informed consent.  
+
+##
+
+Finally, Principle 11 was violated: "Protect the privacy and security of individuals represented in our data." 
+
+The harvested profiles not only kept every single bit of information about their users, they were also scanned invasively to see who would benefit from psychographic manipulation. This is a clear violation of the individuals represented within the data; their personal characteristics were exposed *and* scrutinized without their knowledge or consent, and the data was sold to Facebook. In other words, it became a commodity, not a security. 
+
+##
+
+In conclusion, while Cambridge Analytica's work aligned with some of the principles, it violated a lot of others regarding privacy and concern for future consequences. 

@@ -19,9 +19,12 @@ website:
       - text: Data Viz
         menu: 
         - href: tt1.qmd
-          text: Viz1
+          text: ColorSpam 
         - href: tt2.qmd
-          text: Viz2
+          text: Edible Plants
+      - text: Final Presentation
+        href: finalpresentation.qmd 
+        
       
 format:
   html:
