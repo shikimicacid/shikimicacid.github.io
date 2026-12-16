@@ -1,3 +1,12 @@
+
+---
+title: "Arsenal Hypothesis Test"
+author: "Daniel Wei"
+execute:
+  warning: false
+  message: false
+---
+
 Today I'll be conducting a hypothesis test.
 
 My dataset is all of Arsenal's games between 2017 and 2022. Arsenal is one of my dad's favorite soccer teams. Even though I don't follow sports, this is a tribute to my dad and all the support he's given me throughout my period of severe and almost incapacitating mental health struggles.
