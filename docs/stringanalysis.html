@@ -140,6 +140,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./permutationtest.html"> 
 <span class="menu-text">Hypothesis Testing Arsenal</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ethics.html"> 
+<span class="menu-text">Cambridge-Analytica Ethics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./sql.html"> 
+<span class="menu-text">North Carolina Drivers</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data Viz</span>
@@ -147,14 +155,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-data-viz">    
         <li>
     <a class="dropdown-item" href="./tt1.html">
- <span class="dropdown-text">Viz1</span></a>
+ <span class="dropdown-text">ColorSpam</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tt2.html">
- <span class="dropdown-text">Viz2</span></a>
+ <span class="dropdown-text">Edible Plants</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./finalpresentation.html"> 
+<span class="menu-text">Final Presentation</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -197,8 +209,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Data source: https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-04-20/readme.md</p>
-<p>Original source: https://www.netflix.com/</p>
+<p>[Data source] (https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-04-20/readme.md)</p>
+<p>[Original source] (https://www.netflix.com/)</p>
 <p>TV is cool. Let’s see what’s on today.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
@@ -222,7 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> type)) <span class="sc">+</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Are there more Movies or TV Shows that have more than 12 Characters and have The in the title?"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Are there more Movies or TV Shows whose titles have The and are 12+ characters long?"</span>,</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Category"</span>,</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Amount"</span>,</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
