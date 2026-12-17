@@ -7,7 +7,7 @@ execute:
   message: false
 ---
 
-Today I'll be conducting a hypothesis test.
+Today I'll be conducting a hypothesis test. The population of interest is the Arsenal soccer team, as well as their opponents.
 
 My dataset is all of Arsenal's games between 2017 and 2022. Arsenal is one of my dad's favorite soccer teams. Even though I don't follow sports, this is a tribute to my dad and all the support he's given me throughout my period of severe and almost incapacitating mental health struggles.
 
@@ -42,7 +42,7 @@ ggplot(arsenalscores, aes(x = HoAw, y = ArsenalScore)) +
 
 ```
 
-From the plot, we can see that the mean number of goals scored at home is about 2, vs 1.5 at away.  . The null hypothesis is that Arsenal will score the same mean number of goals at home, compared to when they are away. The alternate hypothesis is that the means of the scores at home will be greater than the means when they are away.
+From the plot, we can see that the median number of goals scored at home is about 2, vs 1.5 at away. The null hypothesis is that Arsenal will score the same median number of goals at home, compared to when they are away. The alternate hypothesis is that the medians of the scores at home will be greater than the means when they are away.
 
 Let's run the hypothesis test now, visualize it, and then find the p-value. Since we are measuring 2 variables, it is a permutation test. 
 
@@ -55,12 +55,12 @@ perm_data <- function(rep, data) {
     mutate(score_perm = sample(ArsenalScore, replace = FALSE)) |>
     group_by(HoAw) |>
     summarize(
-      obs_ave = mean(ArsenalScore),
-      perm_ave = mean(score_perm),
+      obs_med = median(ArsenalScore),
+      perm_med = median(score_perm),
     ) |>
     summarize(
-      obs_ave_diff = diff(obs_ave),
-      perm_ave_diff = diff(perm_ave),
+      obs_ave_diff = diff(obs_med),
+      perm_ave_diff = diff(perm_med),
       rep = rep
     )
 }
@@ -82,6 +82,8 @@ arsenal_stats |>
   )
 ```
 
+The function I created, perm_data, repeats itself for rep amount of times. It groups by Home or Away status first. It then runs a permutation test on the Arsenal data and then finds the observed median of the permutation tests for Home and Away. It then finds the actual median of goals on the Arsenal data for Home and Away. Finally, it finds the differences between the Home and Away medians for the permutation test and the observed data. The map() repeats this function 1,296 times so that there is enough sample data for the permutation test. 
+
 From the plot, we see that the observed value (in red)  is completely outside the distribution. It is far larger than any of the values within the distribution. 
 
-As you can see from the permutation test, the p-value is 0, which is consistent with the plot. This means that the probability of the null hypothesis being true is infinitesimally small. Thus, we can conclude that the mean score of Arsenal's games on the home field is all but guaranteed to be greater than the mean score of its games on the away field. 
+As you can see from the permutation test, the p-value is 0, which is consistent with the plot. This means that the probability of the data occuring in a universe where the null hypothesis is true is infinitesimally small. Thus, we can conclude that the median score of Arsenal's games on the home field is all but guaranteed to be greater than the median score of its games on the away field. 
