@@ -18,6 +18,11 @@ netflix_titles <- readr::read_csv('https://raw.githubusercontent.com/rfordatasci
 
 ```
 
+
+
+The data in question is the Netflix dataset. My question is, are there more movies or TV shows with "the" in the title and titles longer than 12 characters? I will accomplish this with lookarounds that extract "the" and filter titles by length of 12 or more, and then plot them on a chart. 
+
+
 Of all movie and show titles on Netflix, I'm curious to see how many contain the word "the". First, let's turn every title into lowercase.
 
 ```{r}
@@ -64,13 +69,15 @@ Awesome. It appears that of the 12+ character titles with "the" in their name, t
 
 Let's move on to part 2. 
 
+The data in question is still the Netflix dataset. My question is, what is the distribution of countries of origin for movies with multiple directors? I will accomplish this with lookarounds that extract country of origin and multiple directors, and then plot them on a chart. I am doing this because I am curious to see other epicenters of collaboration on films besides USA. 
+
 ```{r}
 
 titles2 <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2021/2021-04-20/netflix_titles.csv')
 
 ```
 
-First, I'm going to change the country of origin into a factor variable, and reorder the countries by type.
+First, I'm going to change the country of origin into a factor variable, and reorder the countries by type. 
 ```{r}
 
 titles2 <- titles2 |> mutate(country = fct_reorder(country, type == "Movie", na.rm = TRUE)) |> arrange(country)
@@ -109,6 +116,8 @@ titles2 |>
 The United States has the most amount of titles on Netflix with multiple directors, but that are just from one country (the USA). This makes sense because Netflix is headquartered here. The countries with the lowest amount are either dissolved states (West Germany), developing countries (South Africa and Nigeria), or countries with their own media markets (Austria and Italy). 
 
 Lastly, I'm curious about representation of heterosexual and homosexual relationships. Let's perform a lookaround to see common pronouns before the terms "boyfriend" and "girlfriend" in the descriptions. 
+
+The data is still Netflix dataset. My question is, are there more shows with heterosexual romance in the description or homosexual romance? I will perform a lookaround to see which pronouns precede instances of "girlfriend" and "boyfriend", and graph the results. As a queer individual, this analysis is meaningful as representation is always important. 
 
 ```{r}
 
